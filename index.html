@@ -1,97 +1,101 @@
-<!DOCTYPE html>
-<html lang="de">
+<!doctype html>
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meine Seite</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réservations Padel - Tennis Club Marly</title>
   <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #f6f8fa;
-      --card: #ffffff;
-      --text: #1f2328;
-      --muted: #656d76;
-      --accent: #0969da;
-      --border: #d0d7de;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0d1117;
-        --card: #161b22;
-        --text: #e6edf3;
-        --muted: #8b949e;
-        --accent: #58a6ff;
-        --border: #30363d;
-      }
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      display: flex;
-      justify-content: center;
-      padding: 3rem 1rem;
+      margin: 0;
+      background: #f0f0f0;
+      color: #242424;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      height: 54px;
+      background: #304e5b;
     }
 
     main {
-      max-width: 680px;
-      width: 100%;
-      background-color: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
     }
 
     h1 {
       font-size: 1.8rem;
-      margin-bottom: 0.75rem;
     }
 
-    p {
-      margin-bottom: 1.25rem;
-      color: var(--muted);
+    h2 {
+      margin-top: 32px;
+      font-size: 1.25rem;
     }
 
-    .links {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-top: 1.5rem;
+    .registration {
+      margin: 24px 0;
+      padding: 24px;
+      border-radius: 12px;
+      background: #fff;
     }
 
-    a.button {
-      display: inline-block;
-      padding: 0.55rem 1.1rem;
-      background-color: var(--accent);
-      color: #ffffff;
+    .registration h2 {
+      margin-top: 0;
+    }
+
+    .registration-button {
+      display: block;
+      padding: 14px;
+      border-radius: 8px;
+      background: #0673f9;
+      color: #fff;
+      text-align: center;
       text-decoration: none;
-      border-radius: 6px;
-      font-weight: 500;
     }
 
-    a.button:hover {
-      opacity: 0.9;
+    .registration-contact {
+      margin-bottom: 0;
+      text-align: center;
     }
 
-    footer {
-      margin-top: 2rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.85rem;
-      color: var(--muted);
+    .registration-contact a {
+      color: #304e5b;
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      border: 0;
+    }
+
+    @media (max-width: 700px) {
+      main {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
+  <header></header>
   <main>
-    <h1>Willkommen 22
+    <div>
+      <h1>Réservations Padel pour non-membre du Tennis Club Marly</h1>
+      <p>Faites initialement une inscription pour non-membres puis vous allez reçevoir les données de connection pour réserver</p>
+      <iframe title="Inscription pour non-membres" src="https://ballejaune.com/auth/form/club/3868?theme=default&amp;buttons=default&amp;show_name=true&amp;open_window=false" height="340"></iframe>
+    </div>
+    <div>
+      <section class="registration" aria-labelledby="registration-title">
+        <h2 id="registration-title">Inscription en ligne</h2>
+        <p>Les joueurs non membres peuvent créer un compte pour réserver un court de padel.</p>
+        <a class="registration-button" href="https://ballejaune.com/club/tc-marly/signup">Créer un compte</a>
+        <p class="registration-contact"><a href="https://ballejaune.com/club/tc-marly/contact">Nous contacter</a></p>
+      </section>
+      <h2>Occupation du court Padel.</h2>
+      <iframe title="Planning Padel" src="https://ballejaune.com/plannings-integrated?id=988&amp;key=84c62fdcfb2bd4752e38e310cae1db78e8404857fdf1be95aa5331c3116d38ec3d36feeb9c35c249#date=0" height="560"></iframe>
+    </div>
+  </main>
+</body>
+</html>
